@@ -1,0 +1,37 @@
+### The API contract, one request at a time (VS Code REST Client: click "Send Request").
+### Start the API first:  docker compose exec node npx -y nodemon -L --watch week13/api week13/api/server.js
+### Week 12's requests (login, add, delete) still work: see week12/api/requests.http.
+
+### 1. The list: 200 and an array (at most 20, newest first)
+GET http://localhost:3001/api/movies?title=star
+
+### ---- Class 1: numbers for a chart ----
+
+### 2. Every movie, by decade: 200 [ { "decade": 1890, "count": 5 }, ... { "decade": 2010, "count": 5971 } ]
+GET http://localhost:3001/api/stats/decades
+
+### 3. The same search as the list: 9 decades, 142 movies (the list above shows 20 of them)
+GET http://localhost:3001/api/stats/decades?title=star
+
+### 4. A search nothing matches: 200 [] - empty, not an error. The app should say so.
+GET http://localhost:3001/api/stats/decades?title=zzzz
+
+### ---- Class 2: records with coordinates, for a map ----
+
+### 5. The dropdown: 200 [ { "state": "AK", "count": 3 }, ... ] - 52 rows, A to Z
+GET http://localhost:3001/api/theaters/states
+
+### 6. One state: 200, 44 theaters, each { id, street, city, state, lat, lng }
+GET http://localhost:3001/api/theaters?state=MN
+
+### 7. Lower case is fine (the API upper-cases it). A state with no theaters: 200 []
+GET http://localhost:3001/api/theaters?state=zz
+
+### 8. Not a state: 400 { "error": "Pick a state: two letters, like MN." }
+GET http://localhost:3001/api/theaters?state=Minnesota
+
+### 9. The weather where a theater is (our API asks Open-Meteo): 200 { tempC, windKmh, time }
+GET http://localhost:3001/api/weather?lat=44.85466&lng=-93.24565
+
+### 10. No coordinates: 400 - and Open-Meteo is never called
+GET http://localhost:3001/api/weather?lat=44.85
