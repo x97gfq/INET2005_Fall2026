@@ -14,6 +14,7 @@ component render.** Charts, maps and outside data are all fair game for your fin
 |---|---|---|
 | **Class 1** | **Assignment 5, then a chart from our own API.** The proposal memo, due tonight. Which chart answers which question. MongoDB counts movies per decade with `$group`; React draws the counts with Chart.js. Our shape vs the library's shape. Loading, empty and error states | `GET /api/stats/decades` in `week13/api`; `DecadeChart.jsx` in your `react/app` |
 | **Class 2** | **A map, and someone else's data.** 1,564 theaters with coordinates (GeoJSON is `[lng, lat]`!), a Leaflet map with OpenStreetMap tiles (no key), the map moved to fit the data. Then our API wraps a weather service: how to use outside data |  `GET /api/theaters`, `/api/theaters/states`, `/api/weather`; `TheaterMap.jsx` |
+| **Class 3** | **JavaScript or TypeScript?** One extra topic: Vite's `react` and `react-ts` templates side by side, what TypeScript checks (and what it can't), then a typed component you break on purpose. Every file is in [class3/README.md](class3/README.md) | A throwaway `react/ts-demo` (your `react/app` doesn't change) |
 
 Builds on [week 12](../week12/README.md). The API moves to a new folder, `nodejs/week13/api` (week 12's API, finished,
 with this week's TODOs), so `git pull` never collides with what you typed in `week12/api`. The app is still **your**

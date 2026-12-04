@@ -29,6 +29,8 @@ nodejs/assignment-trivia/
 react/mflix-react/
 # week 11 class 1: the app you scaffold is yours (answer key: react/_solution/week11_app)
 react/app/
+# week 13 class 3: the throwaway react-ts demo app
+react/ts-demo/
 # weekly quiz files for Brightspace stay local
 nodejs/week10/wk10-quiz-*.csv
 nodejs/week11/wk11-quiz-*.csv
