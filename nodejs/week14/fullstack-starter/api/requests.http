@@ -1,0 +1,50 @@
+### Every route, one request at a time (VS Code REST Client extension: click "Send Request").
+### Start everything first:  docker compose up
+### Run them top to bottom: request 3 creates a contact, and 4-8 use its _id.
+
+@api = http://localhost:3001/api/contacts
+
+### 1. GET the list -> 200 and an array, sorted by last name
+GET {{api}}
+
+### 2. GET one that isn't there -> 404 (a valid-looking id that nobody has)
+GET {{api}}/000000000000000000000000
+
+### 3. POST a new contact -> 201, and the contact with its new _id
+# @name created
+POST {{api}}
+Content-Type: application/json
+
+{
+  "first_name": "Ada",
+  "last_name": "Lovelace",
+  "email": "ada@example.com",
+  "phone": "902-555-1815"
+}
+
+### 4. GET by id -> 200 and the contact from request 3
+GET {{api}}/{{created.response.body._id}}
+
+### 5. PATCH: change only the phone -> 200, the other fields are unchanged
+PATCH {{api}}/{{created.response.body._id}}
+Content-Type: application/json
+
+{ "phone": "902-555-0000" }
+
+### 6. PUT: replace the whole contact -> 200. No email or phone sent, so they're gone
+PUT {{api}}/{{created.response.body._id}}
+Content-Type: application/json
+
+{ "first_name": "Ada", "last_name": "King" }
+
+### 7. DELETE it -> 204, no body
+DELETE {{api}}/{{created.response.body._id}}
+
+### 8. DELETE it again -> 404, it's already gone
+DELETE {{api}}/{{created.response.body._id}}
+
+### 9. POST without a last name -> 400
+POST {{api}}
+Content-Type: application/json
+
+{ "first_name": "Nobody" }

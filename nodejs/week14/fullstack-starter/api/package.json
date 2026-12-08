@@ -1,0 +1,19 @@
+{
+  "name": "contacts-api",
+  "version": "1.0.0",
+  "description": "The API half of the full-stack starter: Express + MongoDB, six routes on one collection.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon -L server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "mongodb": "^7.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

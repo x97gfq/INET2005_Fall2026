@@ -1,0 +1,53 @@
+# The whole full-stack app: three containers, one command.
+#   docker compose up            start all three (Ctrl+C stops them)
+#   docker compose down          stop and remove the containers (the data stays)
+#   docker compose down -v       ...and delete the database too (fresh data next time)
+#
+#   http://localhost:5173        the React app (web): the only address the browser needs
+#   http://localhost:3001        the API (api): Express, called by the app and by requests.http
+#   mongodb://localhost:27017    the database (mongo): connect with Compass to look inside
+#
+# Uses the same ports as the INET2005 course stack: run "docker compose down" there first.
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro   # seeds the contacts collection, first start only
+
+  api:
+    image: node:22-alpine
+    init: true
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"       # nodemon: restarts when you save a .js file
+    environment:
+      MONGO_URL: mongodb://mongo:27017                # inside Docker the database is "mongo", not localhost
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./api:/app
+      - api_node_modules:/app/node_modules            # Linux packages stay in Docker, not in your folder
+    depends_on:
+      - mongo
+
+  web:
+    image: node:22-alpine
+    init: true
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      API_TARGET: http://api:3001                     # where Vite's proxy sends /api/... (see vite.config.js)
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:
+  api_node_modules:
+  web_node_modules:

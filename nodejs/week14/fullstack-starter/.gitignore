@@ -1,0 +1,6 @@
+# installed packages: npm install brings them back
+node_modules/
+# settings and secrets: commit .env.example instead
+.env
+# vite build output
+dist/
